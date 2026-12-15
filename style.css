@@ -53,6 +53,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 .bg-star2{left:auto;right:-25vmin;top:auto;bottom:-30vmin;width:60vmin;height:60vmin;animation-duration:120s;animation-direction:reverse;opacity:.06}
 @keyframes spin{to{transform:rotate(360deg)}}
+.bg-moon{position:absolute;right:12vw;top:13vh;width:16vh;height:16vh;border-radius:50%;box-shadow:inset -3vh 1.5vh 0 0 var(--white);transform:rotate(-20deg);opacity:.85}
+.bg-metro{position:absolute;right:0;bottom:0;width:50vw;height:21vh;object-fit:contain;object-position:right bottom;-webkit-mask:linear-gradient(90deg,transparent,#000 25%);mask:linear-gradient(90deg,transparent,#000 25%);transition:opacity .6s}
+body:not([data-screen="menu"]):not([data-screen="splash"]) .bg-metro,body:not([data-screen="menu"]):not([data-screen="splash"]) .bg-moon{opacity:.15}
 
 body[data-screen="menu"] .bg-red{clip-path:polygon(0 0,62% 0,36% 100%,0 100%)}
 body[data-screen="profil"] .bg-red{clip-path:polygon(0 0,40% 0,24% 100%,0 100%)}
@@ -243,7 +246,7 @@ body:not([data-screen="menu"]):not([data-screen="splash"]) .back{display:inline-
 .portrait{position:relative;width:min(300px,60vw);aspect-ratio:1;margin:60px 0 0 14%;display:grid;place-items:center}
 .emblem{position:relative;z-index:2;font-family:'Anton',sans-serif;font-size:clamp(6rem,11vw,9.5rem);line-height:.85;color:var(--white);transform:rotate(-8deg);text-shadow:6px 6px 0 var(--black),12px 12px 0 var(--red-dark);animation:breathe 4s ease-in-out infinite}
 .emblem span{color:var(--black);-webkit-text-stroke:3px var(--white)}
-.emblem.small{font-size:5.5rem;display:grid;place-items:center;height:100%;animation:none}
+.emblem.small{font-size:clamp(3.5rem,7vw,5.5rem);display:flex;align-items:center;justify-content:center;white-space:nowrap;height:100%;animation:none}
 @keyframes breathe{50%{transform:rotate(-8deg) scale(1.04)}}
 .portrait .burst{
   position:absolute;inset:-22%;border-radius:50%;
@@ -528,6 +531,9 @@ a.cl:hover small{color:#fff}
 .form-msg{font-weight:800;min-height:1.4em}
 .form-msg.ok{color:#0a7a2a}
 .form-msg.err{color:var(--red)}
+.toast{position:fixed;left:50%;top:22px;z-index:1000;background:var(--white);color:var(--black);font-family:'Anton',sans-serif;font-size:1.2rem;letter-spacing:.04em;
+  padding:.35em 1.2em;border:3px solid var(--black);box-shadow:6px 6px 0 var(--red);transform:translate(-50%,-150%) skewX(-10deg);transition:transform .35s var(--ease-pop);pointer-events:none}
+.toast.show{transform:translate(-50%,0) skewX(-10deg)}
 .sign{position:absolute;right:26px;bottom:20px;font-family:'Anton',sans-serif;font-size:1rem;color:var(--red);transform:rotate(-8deg);opacity:.85}
 
 /* =========================================================
@@ -543,6 +549,8 @@ a.cl:hover small{color:#fff}
   .date-box .d{font-size:1.8rem}
   .date-box .sub{display:none}
   .controls{display:none}
+  .bg-metro{width:100vw;height:16vh;opacity:.35}
+  .bg-moon{width:10vh;height:10vh;right:6vw;top:10vh;opacity:.5}
   .radio{left:10px;right:10px;bottom:10px;padding:6px 10px 6px 6px}
   .r-title{max-width:none}
   .r-main{flex:1}
