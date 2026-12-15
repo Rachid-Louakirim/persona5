@@ -17,6 +17,8 @@
   <div class="bg-red"></div>
   <div class="bg-shard"></div>
   <svg class="bg-star" viewBox="0 0 100 100"><polygon fill="#000" points="50,2 61,37 98,37 68,59 79,95 50,73 21,95 32,59 2,37 39,37"/></svg>
+  <div class="bg-moon"></div>
+  <img class="bg-metro" src="metro.svg" alt="">
   <svg class="bg-star bg-star2" viewBox="0 0 100 100"><polygon fill="#fff" points="50,2 61,37 98,37 68,59 79,95 50,73 21,95 32,59 2,37 39,37"/></svg>
 </div>
 <div class="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -56,7 +58,7 @@
     <input type="range" id="r-sfx" min="0" max="100" value="60">
     <label>CHOISIR UNE MUSIQUE</label>
     <ul class="r-list" id="r-list"></ul>
-    <p class="r-note">Les ambiances lo-fi sont jouées en direct par le site.</p>
+    <p class="r-note">Tes réglages sont gardés pour ta prochaine visite.</p>
   </div>
 </div>
 
@@ -92,7 +94,7 @@
         <li class="enter" style="--i:4"><a class="mi" href="#parcours" data-go="parcours" data-desc="Montez à bord : formation et expériences, station par station."><span class="num">03</span><span class="lbl">PARCOURS</span></a></li>
         <li class="enter" style="--i:5"><a class="mi" href="#projets" data-go="projets" data-desc="Mes projets réalisés en TP : machines virtuelles, réseau d'entreprise, scripts C#…"><span class="num">04</span><span class="lbl">PROJETS</span></a></li>
         <li class="enter" style="--i:6"><a class="mi" href="#contact" data-go="contact" data-desc="Une offre de stage ? Une question ? Envoyez-moi un message."><span class="num">05</span><span class="lbl">CONTACT</span></a></li>
-        <li class="enter" style="--i:7"><a class="mi" href="cv.pdf" target="_blank" rel="noopener" data-desc="Ouvrir mon CV au format PDF (nouvel onglet)."><span class="num">06</span><span class="lbl">MON CV</span><span class="ext">↗</span></a></li>
+        <li class="enter" style="--i:7"><a class="mi" href="CV-Rachid-Louakirim.pdf" target="_blank" rel="noopener" data-desc="Ouvrir mon CV au format PDF (nouvel onglet)."><span class="num">06</span><span class="lbl">MON CV</span><span class="ext">↗</span></a></li>
       </ul>
       <p class="menu-desc enter" style="--i:8" id="menu-desc" aria-live="polite"></p>
       <div class="stage-badge enter" style="--i:9">★ Recherche de stage : <b>4 à 5 semaines</b> · mi-février – août 2027</div>
@@ -129,7 +131,7 @@
         <span class="mini-tag">Objectif</span>
         <p>Je recherche un <strong>stage de première année de 4 à 5 semaines</strong> en administration des systèmes et réseaux (SISR), à réaliser <strong>entre mi-février et août 2027</strong>.</p>
         <a class="btn" href="#contact" data-go="contact">ME CONTACTER ►</a>
-        <a class="btn red" href="cv.pdf" target="_blank" rel="noopener">VOIR MON CV ↗</a>
+        <a class="btn red" href="CV-Rachid-Louakirim.pdf" target="_blank" rel="noopener">VOIR MON CV ↗</a>
       </div>
     </div>
   </div>
@@ -208,11 +210,11 @@
   <div class="contact-layout">
     <div class="card-list">
       <div class="cl enter" style="--i:1"><span class="ic">📍</span><div><small>Localisation</small><b>69170 Tarare</b></div></div>
-      <a class="cl enter" style="--i:2" href="tel:+33622404860"><span class="ic">📞</span><div><small>Téléphone</small><b>06 22 40 48 60</b></div></a>
-      <a class="cl enter" style="--i:3" href="mailto:rtahri256@gmail.com"><span class="ic">✉️</span><div><small>Email</small><b>rtahri256@gmail.com</b></div></a>
+      <a class="cl enter" style="--i:2" href="tel:+33622404860" data-copy="06 22 40 48 60"><span class="ic">📞</span><div><small>Téléphone</small><b>06 22 40 48 60</b></div></a>
+      <a class="cl enter" style="--i:3" href="mailto:rtahri256@gmail.com" data-copy="rtahri256@gmail.com"><span class="ic">✉️</span><div><small>Email</small><b>rtahri256@gmail.com</b></div></a>
       <a class="cl enter" style="--i:4" href="https://www.linkedin.com/in/rachid-louakirim-331257385/" target="_blank" rel="noopener"><span class="ic">🔗</span><div><small>Réseau</small><b>Profil LinkedIn</b></div></a>
       <a class="cl enter" style="--i:5" href="https://github.com/Rachid-Louakirim" target="_blank" rel="noopener"><span class="ic">🐙</span><div><small>Code</small><b>Profil GitHub</b></div></a>
-      <a class="cl enter" style="--i:6" href="cv.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><div><small>Document</small><b>Télécharger mon CV</b></div></a>
+      <a class="cl enter" style="--i:6" href="CV-Rachid-Louakirim.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><div><small>Document</small><b>Télécharger mon CV</b></div></a>
     </div>
     <div class="calling enter" style="--i:3">
       <h3 class="ransom" data-ransom="Envoie un message">Envoie un message</h3>
@@ -228,6 +230,8 @@
     </div>
   </div>
 </section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="script.js"></script>
 </body>
