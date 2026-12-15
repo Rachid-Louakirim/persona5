@@ -107,9 +107,9 @@ $$('[data-ransom]').forEach(ransom);
 })();
 
 /* =========================================================
-   3. MOTEUR AUDIO (bruitages + musique)
+   3. SON (bruitages + musique)
    ========================================================= */
-let ctx = null, master, sfxBus, musBus, musIn, noiseBuf;
+let ctx = null, master, sfxBus, noiseBuf;
 let sfxVol = store.get('sfx', 60), musVol = store.get('vol', 40);
 
 function audio(){
@@ -119,19 +119,6 @@ function audio(){
   try{ ctx = new AC(); }catch(e){ return null; }
   master = ctx.createGain(); master.connect(ctx.destination);
   sfxBus = ctx.createGain(); sfxBus.gain.value = sfxVol/100; sfxBus.connect(master);
-
-  // Musique : douce (filtre passe-bas) + un peu de réverbération
-  const comp = ctx.createDynamicsCompressor();
-  const soft = ctx.createBiquadFilter(); soft.type='lowpass'; soft.frequency.value = 2400;
-  musBus = ctx.createGain(); musBus.gain.value = 0;
-  soft.connect(comp); comp.connect(musBus); musBus.connect(master);
-  musIn = ctx.createGain(); musIn.connect(soft);
-  const rev = ctx.createConvolver(), revG = ctx.createGain();
-  const len = ctx.sampleRate*2.4, ir = ctx.createBuffer(2, len, ctx.sampleRate);
-  for (let c=0;c<2;c++){ const d=ir.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3); }
-  rev.buffer = ir; revG.gain.value = .28;
-  musIn.connect(rev); rev.connect(revG); revG.connect(soft);
-
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate*2, ctx.sampleRate);
   const nd = noiseBuf.getChannelData(0); for (let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
   return ctx;
@@ -159,7 +146,7 @@ function noise(out, t, dur, ftype, f0, f1, vol, q=1, attack=.002){
   s.start(t, Math.random()*1.5); s.stop(t+dur+.05);
 }
 
-/* ---- bruitages de secours (si clic.mp3 manque) + bruitages train / télé ---- */
+/* ---- bruitages (train, télé…) ---- */
 const SFX = {
   move(){
     const t = ctx.currentTime;
@@ -207,8 +194,7 @@ const SFX = {
   },
   send(){ const t = ctx.currentTime; [784,988,1175,1568].forEach((f,i)=>tone(sfxBus, t+i*.07, f, f, .3, 'triangle', .1)); }
 };
-
-// Son de touche : fichier clic.mp3 (dans le même dossier qu'index.html)
+// Son de touche : fichier clic.mp3 (à côté d'index.html). S'il manque, on garde le son synthétisé.
 const CLICK_FILE = 'clic.mp3';
 let clickOk = true;
 const clickBase = new Audio(CLICK_FILE);
@@ -227,155 +213,49 @@ function sfx(name){
   try{ if (!(clickOk && name==='confirm')) SFX[name](); }catch(e){}
 }
 
-/* ---- ambiances lo-fi générées en direct ---- */
-const mtof = m => 440*Math.pow(2,(m-69)/12);
-function ePiano(t, m, dur, vel){
-  const f = mtof(m);
-  const car = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain();
-  const tine = ctx.createOscillator(), tg = ctx.createGain(), g = ctx.createGain();
-  car.type='sine'; car.frequency.value=f;
-  mod.type='sine'; mod.frequency.value=f;
-  mg.gain.setValueAtTime(f*1.1*vel, t); mg.gain.exponentialRampToValueAtTime(f*.04+1, t+.5);
-  mod.connect(mg); mg.connect(car.frequency);
-  tine.type='sine'; tine.frequency.value=f*4;
-  tg.gain.setValueAtTime(.05*vel, t); tg.gain.exponentialRampToValueAtTime(.0001, t+.18);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.11*vel, t+.01);
-  g.gain.exponentialRampToValueAtTime(.0005, t+dur+.8);
-  car.connect(g); tine.connect(tg); tg.connect(g); g.connect(musIn);
-  [car,mod,tine].forEach(o=>{ o.start(t); o.stop(t+dur+.9); });
-}
-function bassNote(t, m, dur){
-  const f = mtof(m), o = ctx.createOscillator(), s = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
-  o.type='triangle'; o.frequency.value=f; s.type='sine'; s.frequency.value=f;
-  lp.type='lowpass'; lp.frequency.value=520;
-  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.2,t+.015);
-  g.gain.exponentialRampToValueAtTime(.0008, t+dur+.1);
-  o.connect(lp); s.connect(lp); lp.connect(g); g.connect(musBus);
-  [o,s].forEach(x=>{ x.start(t); x.stop(t+dur+.2); });
-}
-function kick(t,v){ tone(musBus, t, 110, 42, .32, 'sine', .32*v, .003); }
-function rim(t,v){ noise(musBus, t, .13, 'bandpass', 1700, 1500, .16*v, 1.2); tone(musBus, t, 210, 180, .06, 'triangle', .04*v); }
-function hat(t,v){ noise(musBus, t, .04, 'highpass', 7500, 7500, .07*v); }
-function crackle(t){ noise(musBus, t, .006, 'highpass', 2500, 2500, .02+Math.random()*.04); }
-
-// La 1re musique est ton fichier musique.mp3, les autres sont générées par le site
+/* ---- musique : fichiers mp3 dans le même dossier qu'index.html ---- */
 const TRACKS = [
-  { name:"Beneath the Mask", sub:"instrumental · fichier", file:"musique.mp3" },
-  { name:"Café de minuit", sub:"jazz lo-fi", bpm:80, swing:.2, rain:false, dens:.3,
-    scale:[72,74,76,79,81,84],
-    bars:[ {b:38,c:[65,69,72,76]}, {b:43,c:[65,69,71,76]}, {b:48,c:[64,67,71,74]}, {b:45,c:[67,70,73,76]} ],
-    comp:[[0,6,.9],[10,4,.6]], bass:[[0,0,6],[6,7,2],[8,12,4],[14,-1,2]],
-    kick:[0,10], rimS:[4,12], hats:[0,2,4,6,8,10,12,14] },
-  { name:"Pluie sur la ville", sub:"calme · pluie", bpm:68, swing:.12, rain:true, dens:.22,
-    scale:[69,72,74,76,79,81],
-    bars:[ {b:41,c:[60,64,65,69]}, {b:40,c:[59,62,64,67]}, {b:38,c:[57,60,62,65]}, {b:36,c:[55,59,60,64]} ],
-    comp:[[0,12,.8],[14,2,.45]], bass:[[0,0,10],[12,7,4]],
-    kick:[0,9], rimS:[12], hats:[0,4,8,12] },
-  { name:"Dernier train", sub:"chill groove", bpm:86, swing:.16, rain:false, dens:.35,
-    scale:[69,72,74,76,79,81,83],
-    bars:[ {b:45,c:[60,64,67,71]}, {b:38,c:[60,64,66,69]}, {b:43,c:[62,66,67,71]}, {b:48,c:[59,64,67,71]} ],
-    comp:[[0,3,.8],[6,2,.55],[10,4,.65]], bass:[[0,0,3],[3,0,2],[8,7,4],[12,12,2],[14,10,2]],
-    kick:[0,7,10], rimS:[4,12], hats:[0,2,4,6,8,10,12,14,15] },
-  { name:"Salle d'attente", sub:"piano doux · sans batterie", bpm:58, swing:0, rain:false, dens:.28,
-    scale:[68,70,72,75,77,80],
-    bars:[ {b:49,c:[60,65,68,72]}, {b:48,c:[58,63,67,70]}, {b:46,c:[61,65,68,72]}, {b:44,c:[60,63,67,70]} ],
-    comp:[[0,14,.7],[8,6,.35]], bass:[[0,0,16]],
-    kick:[], rimS:[], hats:[] }
+  { name:"Beneath the Mask", sub:"instrumental", file:"musique.mp3" },
+  { name:"Calm", sub:"ambiance calme", file:"29-calm.mp3" }
 ];
+let trackIdx = Math.min(store.get('track3', 0), TRACKS.length-1);
+let playing = false, wantMusic = false, player = null;
 
-let trackIdx = Math.min(store.get('track2', 0), TRACKS.length-1);
-let fileEl = null, wantMusic = false;
-let playing = false, timer = null, nextT = 0, step = 0, bar = 0, melPos = 2, rainSrc = null;
-
-function scheduleStep(tr, t){
-  const sd = 60/tr.bpm/4;
-  const bb = tr.bars[bar % tr.bars.length];
-  const sw = (step % 2) ? tr.swing*sd : 0;
-  const tt = t + sw;
-  tr.comp.forEach(([s,d,v])=>{ if (s===step) bb.c.forEach((n,i)=> ePiano(tt + i*.014, n, d*sd, v*(.85+Math.random()*.15))); });
-  tr.bass.forEach(([s,iv,d])=>{ if (s===step) bassNote(tt, bb.b+iv, d*sd); });
-  if (tr.kick.includes(step)) kick(tt, .9+Math.random()*.1);
-  if (tr.rimS.includes(step)) rim(tt, .8+Math.random()*.2);
-  if (tr.hats.includes(step)) hat(tt, (step%4===0?1:.6)*(.7+Math.random()*.3));
-  if (step%2===0 && step!==0 && Math.random() < tr.dens){
-    melPos = Math.max(0, Math.min(tr.scale.length-1, melPos + [-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));
-    ePiano(tt, tr.scale[melPos], sd*(Math.random()<.5?2:4), .45+Math.random()*.2);
-  }
-  if (Math.random() < .12) crackle(t + Math.random()*sd);
-}
-function scheduler(){
+function loadTrack(){
+  if (player){ player.pause(); }
   const tr = TRACKS[trackIdx];
-  const sd = 60/tr.bpm/4;
-  while (nextT < ctx.currentTime + .15){
-    scheduleStep(tr, nextT);
-    nextT += sd;
-    step++;
-    if (step === 16){ step = 0; bar++; }
-  }
-}
-function startRain(){
-  stopRain();
-  rainSrc = ctx.createBufferSource(); rainSrc.buffer = noiseBuf; rainSrc.loop = true;
-  const lp = ctx.createBiquadFilter(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
-  lp.type='lowpass'; lp.frequency.value=1500; hp.type='highpass'; hp.frequency.value=350; g.gain.value=.07;
-  rainSrc.connect(hp); hp.connect(lp); lp.connect(g); g.connect(musBus); rainSrc.start();
-}
-function stopRain(){ if (rainSrc){ try{ rainSrc.stop(); }catch(e){} rainSrc = null; } }
-
-function stopFile(){ if (fileEl){ fileEl.pause(); } }
-function fileFailed(){
-  TRACKS[0].broken = true;
-  $$('#r-list button')[0].querySelector('small').textContent = 'fichier musique.mp3 introuvable';
-  if (trackIdx === 0){ trackIdx = 2; if (wantMusic) musicPlay(); else updateRadio(); }
+  player = new Audio(tr.file);
+  player.loop = true;
+  player.volume = musVol/100;
+  player.addEventListener('error', ()=>{
+    tr.broken = true;
+    const b = $$('#r-list button')[TRACKS.indexOf(tr)];
+    if (b) b.querySelector('small').textContent = 'fichier ' + tr.file + ' introuvable';
+    const other = TRACKS.findIndex(t => !t.broken);
+    if (other >= 0){ trackIdx = other; loadTrack(); if (wantMusic) musicPlay(); else updateRadio(); }
+    else { playing = false; updateRadio(); }
+  });
 }
 function musicPlay(){
-  const tr = TRACKS[trackIdx];
-  if (tr.file){
-    if (!fileEl){
-      fileEl = new Audio(tr.file);
-      fileEl.loop = true;
-      fileEl.addEventListener('error', fileFailed);
-    }
-    clearInterval(timer); stopRain();
-    if (ctx) musBus.gain.setTargetAtTime(0, ctx.currentTime, .1);
-    fileEl.volume = musVol/100;
-    wantMusic = true;
-    playing = true; store.set('music', true);
-    fileEl.play().catch(()=>{ if (!TRACKS[0].broken && trackIdx===0){ playing = false; updateRadio(); } });
-    updateRadio();
-    return;
-  }
-  stopFile();
-  if (!audio()) return;
-  wantMusic = true;
-  playing = true; store.set('music', true);
-  step = 0; bar = 0; melPos = 2; nextT = ctx.currentTime + .12;
-  clearInterval(timer); timer = setInterval(scheduler, 25);
-  if (TRACKS[trackIdx].rain) startRain(); else stopRain();
-  musBus.gain.cancelScheduledValues(ctx.currentTime);
-  musBus.gain.setValueAtTime(musBus.gain.value, ctx.currentTime);
-  musBus.gain.linearRampToValueAtTime(musVol/100*.9, ctx.currentTime+1.2);
+  if (!player) loadTrack();
+  wantMusic = true; playing = true; store.set('music', true);
+  player.volume = musVol/100;
+  player.play().catch(()=>{ if (!TRACKS[trackIdx].broken){ playing = false; updateRadio(); } });
   updateRadio();
 }
 function musicPause(){
-  playing = false; wantMusic = false; store.set('music', false);
-  stopFile();
-  clearInterval(timer);
-  if (ctx){
-    musBus.gain.cancelScheduledValues(ctx.currentTime);
-    musBus.gain.setValueAtTime(musBus.gain.value, ctx.currentTime);
-    musBus.gain.linearRampToValueAtTime(0, ctx.currentTime+.4);
-    setTimeout(()=>{ if(!playing) stopRain(); }, 450);
-  }
+  wantMusic = false; playing = false; store.set('music', false);
+  if (player) player.pause();
   updateRadio();
 }
 function setTrack(i){
   const prev = trackIdx;
   trackIdx = (i + TRACKS.length) % TRACKS.length;
-  if (TRACKS[trackIdx].broken) trackIdx = (i < prev) ? TRACKS.length-1 : 1;
-  store.set('track2', trackIdx);
+  if (TRACKS[trackIdx].broken) trackIdx = prev;
+  store.set('track3', trackIdx);
   sfx('tick');
-  if (playing){ clearInterval(timer); stopRain(); stopFile(); musicPlay(); } else updateRadio();
+  loadTrack();
+  if (wantMusic) musicPlay(); else updateRadio();
 }
 
 /* ---- interface de la radio ---- */
@@ -401,8 +281,7 @@ $('#r-more').addEventListener('click', e=>{
 $('#r-vol').value = musVol; $('#r-sfx').value = sfxVol;
 $('#r-vol').addEventListener('input', e=>{
   musVol = +e.target.value; store.set('vol', musVol);
-  if (fileEl) fileEl.volume = musVol/100;
-  if (ctx && playing){ musBus.gain.cancelScheduledValues(ctx.currentTime); musBus.gain.setTargetAtTime(musVol/100*.9, ctx.currentTime, .05); }
+  if (player) player.volume = musVol/100;
 });
 $('#r-sfx').addEventListener('input', e=>{
   sfxVol = +e.target.value; store.set('sfx', sfxVol);
@@ -646,6 +525,21 @@ function setProj(i, silent){
   }, silent ? 0 : 120);
 }
 setProj(0, true);
+
+/* ---- e-mail et téléphone : sur ordinateur, on copie au lieu d'ouvrir une appli ---- */
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+$$('[data-copy]').forEach(a=> a.addEventListener('click', e=>{
+  if (!window.matchMedia('(hover:hover)').matches) return; // sur téléphone : appel / mail normal
+  e.preventDefault();
+  const txt = a.dataset.copy;
+  const done = ()=>{ toast('Copié : ' + txt); sfx('confirm'); };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, ()=>toast(txt));
+  else toast(txt);
+}));
 
 /* =========================================================
    9. FORMULAIRE (envoi sans quitter la page)
