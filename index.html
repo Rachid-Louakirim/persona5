@@ -680,6 +680,11 @@ a.cl:hover small{color:#fff}
 .mi.sel{z-index:3}
 .mi:not(.sel),.mi:not(.sel)::before,.mi:not(.sel)::after{transition:none}
 
+
+/* --- infos personnelles masquées --- */
+.redact{display:inline-block;width:var(--w,8em);height:1em;vertical-align:-.12em;background:var(--white);transform:skewX(-10deg) rotate(-1deg);box-shadow:3px 3px 0 var(--red)}
+.mini-tag .redact{height:.9em;box-shadow:none}
+.ext.lock{font-size:.4em;margin-left:6px}
 </style>
 </head>
 <body data-screen="splash">
@@ -766,7 +771,7 @@ a.cl:hover small{color:#fff}
         <li class="enter" style="--i:4"><a class="mi" href="#parcours" data-go="parcours" data-desc="Montez à bord : formation et expériences, station par station."><span class="num">03</span><span class="lbl">PARCOURS</span></a></li>
         <li class="enter" style="--i:5"><a class="mi" href="#projets" data-go="projets" data-desc="Mes projets réalisés en TP : machines virtuelles, réseau d'entreprise, scripts C#…"><span class="num">04</span><span class="lbl">PROJETS</span></a></li>
         <li class="enter" style="--i:6"><a class="mi" href="#contact" data-go="contact" data-desc="Une offre de stage ? Une question ? Envoyez-moi un message."><span class="num">05</span><span class="lbl">CONTACT</span></a></li>
-        <li class="enter" style="--i:7"><a class="mi" href="cv.pdf" target="_blank" rel="noopener" data-desc="Ouvrir mon CV au format PDF (nouvel onglet)."><span class="num">06</span><span class="lbl">MON CV</span><span class="ext">↗</span></a></li>
+        <li class="enter" style="--i:7"><a class="mi cv-lock" href="#menu" data-desc="CV verrouillé : disponible sur demande via le formulaire de contact."><span class="num">06</span><span class="lbl">MON CV</span><span class="ext lock">🔒</span></a></li>
       </ul>
       <p class="menu-desc enter" style="--i:8" id="menu-desc" aria-live="polite"></p>
       <div class="stage-badge enter" style="--i:9">★ Recherche de stage : <b>4 à 5 semaines</b> · mi-février – août 2027</div>
@@ -782,7 +787,7 @@ a.cl:hover small{color:#fff}
       <div class="id-card enter" style="--i:1">
         <div class="pic"><div class="photo"><div class="emblem small" aria-hidden="true">R<span>L</span></div></div></div>
         <div class="ransom name" data-ransom="Rachid">Rachid</div>
-        <div class="chips"><span class="mini-tag">BTS SIO</span><span class="mini-tag w">Option SISR</span><span class="mini-tag">Tarare (69)</span></div>
+        <div class="chips"><span class="mini-tag">BTS SIO</span><span class="mini-tag w">Option SISR</span><span class="mini-tag"><span class="redact" style="--w:5em" aria-label="Information masquée"></span></span></div>
       </div>
       <div class="side-box enter" style="--i:3">
         <h3>LANGUES</h3>
@@ -792,7 +797,7 @@ a.cl:hover small{color:#fff}
     <div>
       <div class="panel enter" style="--i:2">
         <h3>QUI SUIS-JE ?</h3>
-        <p>Après l'obtention d'un <strong>Bac STMG (spécialité Gestion et Finance)</strong> au Lycée René Cassin à Tarare, je me suis orienté vers l'informatique d'infrastructure en préparant le <strong>BTS SIO (Services Informatiques aux Organisations) option SISR</strong> avec le CNED.</p>
+        <p>Après l'obtention d'un <strong>Bac STMG (spécialité Gestion et Finance)</strong> au Lycée René Cassin, je me suis orienté vers l'informatique d'infrastructure en préparant le <strong>BTS SIO (Services Informatiques aux Organisations) option SISR</strong> avec le CNED.</p>
         <p>Je découvre la virtualisation, l'administration Linux et Windows Server, la conception de réseaux d'entreprise et les fondamentaux de la cybersécurité. Mes expériences (Gerflor, mini-entreprise Bloem, Royal Food Restaurant) m'ont appris à travailler en équipe et à respecter des consignes.</p>
         <div class="qualities"><span class="quality">Autonomie</span><span class="quality">Esprit d'équipe</span><span class="quality">Persévérance</span></div>
         <p style="margin-top:14px;font-size:.9rem">L'autonomie, je la pratique tous les jours : je prépare mon BTS à distance.</p>
@@ -803,7 +808,7 @@ a.cl:hover small{color:#fff}
         <span class="mini-tag">Objectif</span>
         <p>Je recherche un <strong>stage de première année de 4 à 5 semaines</strong> en administration des systèmes et réseaux (SISR), à réaliser <strong>entre mi-février et août 2027</strong>.</p>
         <a class="btn" href="#contact" data-go="contact">ME CONTACTER ►</a>
-        <a class="btn red" href="cv.pdf" target="_blank" rel="noopener">VOIR MON CV ↗</a>
+        <a class="btn red cv-lock" href="#profil">🔒 CV SUR DEMANDE</a>
       </div>
     </div>
   </div>
@@ -870,12 +875,12 @@ a.cl:hover small{color:#fff}
   <div class="sec-head enter" style="--i:0"><h2 class="tag-title">Contact</h2><span class="mini-tag w">Échangeons ensemble</span></div>
   <div class="contact-layout">
     <div class="card-list">
-      <div class="cl enter" style="--i:1"><span class="ic">📍</span><div><small>Localisation</small><b>69170 Tarare</b></div></div>
-      <a class="cl enter" style="--i:2" href="tel:+33622404860" data-copy="06 22 40 48 60"><span class="ic">📞</span><div><small>Téléphone</small><b>06 22 40 48 60</b></div></a>
-      <a class="cl enter" style="--i:3" href="mailto:rtahri256@gmail.com" data-copy="rtahri256@gmail.com"><span class="ic">✉️</span><div><small>Email</small><b>rtahri256@gmail.com</b></div></a>
+      <div class="cl enter" style="--i:1"><span class="ic">📍</span><div><small>Localisation</small><b><span class="redact" style="--w:8em" aria-label="Information masquée"></span></b></div></div>
+      <div class="cl enter" style="--i:2"><span class="ic">📞</span><div><small>Téléphone</small><b><span class="redact" style="--w:9em" aria-label="Information masquée"></span></b></div></div>
+      <div class="cl enter" style="--i:3"><span class="ic">✉️</span><div><small>Email</small><b><span class="redact" style="--w:12em" aria-label="Information masquée"></span></b></div></div>
       <a class="cl enter" style="--i:4" href="https://www.linkedin.com/in/rachid-louakirim-331257385/" target="_blank" rel="noopener"><span class="ic">🔗</span><div><small>Réseau</small><b>Profil LinkedIn</b></div></a>
       <a class="cl enter" style="--i:5" href="https://github.com/Rachid-Louakirim" target="_blank" rel="noopener"><span class="ic">🐙</span><div><small>Code</small><b>Profil GitHub</b></div></a>
-      <a class="cl enter" style="--i:6" href="cv.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><div><small>Document</small><b>Télécharger mon CV</b></div></a>
+      <a class="cl enter cv-lock" style="--i:6" href="#contact"><span class="ic">🔒</span><div><small>Document</small><b>CV sur demande</b></div></a>
     </div>
     <div class="calling enter" style="--i:3">
       <h3 class="ransom" data-ransom="Envoie un message">Envoie un message</h3>
@@ -922,13 +927,13 @@ const SKILLS = [
 ];
 
 const STEPS = [
-  {short:"2022", date:"2022 · Tarare", ic:"🍽️", title:"Stagiaire", org:"Royal Food Restaurant",
+  {short:"2022", date:"2022", ic:"🍽️", title:"Stagiaire", org:"Royal Food Restaurant",
    points:["Stage d'observation","Mise en rayon et livraison"]},
-  {short:"2023-24", date:"2023 – 2024 · Tarare", ic:"🤝", title:"Chargé du service clientèle et marketing", org:"Mini-entreprise Bloem",
+  {short:"2023-24", date:"2023 – 2024", ic:"🤝", title:"Chargé du service clientèle et marketing", org:"Mini-entreprise Bloem",
    points:["Production et vente d'un parfum d'intérieur en équipe de 30 élèves","Partenariat ayant financé un voyage professionnel en Suède"]},
-  {short:"2025", date:"2024 – 2025", ic:"📜", title:"Baccalauréat STMG – Gestion et Finance", org:"Lycée René Cassin, Tarare",
+  {short:"2025", date:"2024 – 2025", ic:"📜", title:"Baccalauréat STMG – Gestion et Finance", org:"Lycée René Cassin",
    points:["Obtention du baccalauréat Sciences et Technologies du Management et de la Gestion"]},
-  {short:"2026", date:"03/2026 – 06/2026 · Tarare", ic:"🏭", title:"Agent polyvalent", org:"Gerflor",
+  {short:"2026", date:"03/2026 – 06/2026", ic:"🏭", title:"Agent polyvalent", org:"Gerflor",
    points:["Utilisation d'un logiciel de suivi de production sur PC (saisie et suivi des rouleaux)","Conduite de ponts roulants dans le respect des consignes de sécurité"]},
   {short:"Aujourd'hui", date:"2026 – 2028", ic:"🎓", title:"BTS SIO – Option SISR · 1re année", org:"CNED (à distance)",
    points:["Administration des systèmes et réseaux","Virtualisation, réseaux d'entreprise, cybersécurité","Support aux utilisateurs"]},
@@ -1471,6 +1476,13 @@ $('#c-prev').addEventListener('click', ()=>{ off -= perPage(); drawStrip(); setP
 window.addEventListener('resize', ()=>{ off = Math.floor(proj / perPage()) * perPage(); drawStrip(); setProj(proj, true); });
 drawStrip(); setProj(0, true);
 
+
+/* ---- CV verrouillé ---- */
+$$('.cv-lock').forEach(a=> a.addEventListener('click', e=>{
+  e.preventDefault(); e.stopPropagation();
+  toast('🔒 CV disponible sur demande');
+  sfx('confirm');
+}, true));
 /* ---- e-mail et téléphone : sur ordinateur, on copie au lieu d'ouvrir une appli ---- */
 let toastTimer = null;
 function toast(msg){
@@ -1499,7 +1511,7 @@ $('#contact-form').addEventListener('submit', async e=>{
     msg.className = 'form-msg ok'; msg.textContent = 'Message envoyé ! Je vous réponds rapidement.';
     f.reset(); sfx('send');
   }catch(err){
-    msg.className = 'form-msg err'; msg.textContent = "L'envoi n'a pas marché. Écrivez-moi directement : rtahri256@gmail.com";
+    msg.className = 'form-msg err'; msg.textContent = "L'envoi n'a pas marché. Réessayez dans quelques minutes.";
     sfx('back');
   }
   btn.disabled = false;
