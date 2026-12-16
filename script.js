@@ -55,7 +55,12 @@ const PROJECTS = [
    tech:["Cybersécurité","Wireshark","Réseau"]},
   {art:"stage", type:"Projet professionnel", status:"2027 · À venir", title:"Projet de stage",
    desc:"Projet professionnel à définir et à réaliser pendant mon stage de première année (mi-février – août 2027).",
-   tech:["Systèmes","Réseaux"]}
+   tech:["Systèmes","Réseaux"]},
+  /* --- Projets prévus cette année (pas encore réalisés) : titres à ajouter plus tard --- */
+  ...Array.from({length:7}, ()=>({art:"todo", todo:true, type:"Prévu · 2026-2027", status:"À réaliser",
+   title:"Projet à venir", cap:"???",
+   desc:"Projet prévu au programme de l'année scolaire 2026-2027, pas encore réalisé. Les détails seront ajoutés dès qu'il sera terminé.",
+   tech:[]}))
 ];
 
 const LANGS = [
@@ -99,6 +104,7 @@ function ransom(el){
 }
 $$('[data-ransom]').forEach(ransom);
 
+
 (function(){
   const d = new Date();
   const days = ['DIM','LUN','MAR','MER','JEU','VEN','SAM'];
@@ -107,7 +113,7 @@ $$('[data-ransom]').forEach(ransom);
 })();
 
 /* =========================================================
-   3. SON (bruitages + musique)
+   3. MOTEUR AUDIO (bruitages + musique, tout est synthétisé)
    ========================================================= */
 let ctx = null, master, sfxBus, noiseBuf;
 let sfxVol = store.get('sfx', 60), musVol = store.get('vol', 40);
@@ -146,48 +152,48 @@ function noise(out, t, dur, ftype, f0, f1, vol, q=1, attack=.002){
   s.start(t, Math.random()*1.5); s.stop(t+dur+.05);
 }
 
-/* ---- bruitages (train, télé…) ---- */
+/* ---- bruitages façon menu de jeu ---- */
 const SFX = {
-  move(){
+  move(){ // curseur : petit "tic" cristallin
     const t = ctx.currentTime;
     noise(sfxBus, t, .03, 'highpass', 5000, 5000, .25);
     tone(sfxBus, t, 2350, 2350, .07, 'triangle', .14);
     tone(sfxBus, t+.025, 3520, 3520, .06, 'sine', .07);
   },
-  confirm(){
+  confirm(){ // validation : "tching" métallique + montée
     const t = ctx.currentTime;
     tone(sfxBus, t, 520, 1560, .09, 'square', .07);
     noise(sfxBus, t, .12, 'bandpass', 2000, 9000, .3, 2);
     [2093, 2637, 3136, 4186].forEach((f,i)=> tone(sfxBus, t+.06+i*.012, f, f*.995, .5, 'sine', .07));
     tone(sfxBus, t+.06, 1046, 1046, .35, 'triangle', .08);
   },
-  back(){
+  back(){ // retour : descente
     const t = ctx.currentTime;
     tone(sfxBus, t, 1200, 380, .16, 'triangle', .16);
     noise(sfxBus, t, .05, 'highpass', 3000, 3000, .15);
   },
-  whoosh(){
+  whoosh(){ // transition entre les pages
     const t = ctx.currentTime + .05;
     noise(sfxBus, t, .45, 'bandpass', 300, 5000, .35, 1.4, .18);
     tone(sfxBus, t+.2, 90, 45, .3, 'sine', .25);
   },
-  tick(){
+  tick(){ // survol / clic de tuile
     const t = ctx.currentTime;
     noise(sfxBus, t, .025, 'highpass', 6000, 6000, .2);
     tone(sfxBus, t, 1800, 1800, .04, 'square', .03);
   },
-  tv(){
+  tv(){ // changement de chaîne
     const t = ctx.currentTime;
     noise(sfxBus, t, .32, 'bandpass', 2500, 2500, .35, .7);
     tone(sfxBus, t, 15000, 15000, .3, 'sine', .015);
     tone(sfxBus, t+.28, 60, 60, .08, 'square', .06);
   },
-  train(){
+  train(){ // arrivée du train
     const t = ctx.currentTime;
     noise(sfxBus, t, .85, 'lowpass', 300, 120, .5, 1, .1);
     noise(sfxBus, t+.6, .35, 'highpass', 4000, 9000, .12, 1, .05);
   },
-  chime(){
+  chime(){ // ding-dong des portes
     const t = ctx.currentTime;
     tone(sfxBus, t, 659.3, 659.3, .7, 'sine', .14, .01);
     tone(sfxBus, t+.38, 523.3, 523.3, 1, 'sine', .14, .01);
@@ -216,7 +222,8 @@ function sfx(name){
 /* ---- musique : fichiers mp3 dans le même dossier qu'index.html ---- */
 const TRACKS = [
   { name:"Beneath the Mask", sub:"instrumental", file:"musique.mp3" },
-  { name:"Calm", sub:"ambiance calme", file:"29-calm.mp3" }
+  { name:"Calm", sub:"ambiance calme", file:"calm.mp3" },
+  { name:"Color Your Night", sub:"soirée", file:"color-your-night.mp3" }
 ];
 let trackIdx = Math.min(store.get('track3', 0), TRACKS.length-1);
 let playing = false, wantMusic = false, player = null;
@@ -388,8 +395,24 @@ $('#skill-rows').innerHTML = SKILLS.map((c,ci)=>`
     <h3>${c.cat}</h3>
     <div class="skill-tiles">${c.items.map((it,ii)=>`<button class="tile" data-c="${ci}" data-k="${ii}"><span class="ic">${it.ic}</span>${it.name}</button>`).join('')}</div>
   </div>`).join('');
+/* ---- graphique radar : valeurs en % (modifie-les ici) ---- */
+const RADAR = [60, 55, 45, 50]; // Virtualisation, Réseaux, Sécurité, Programmation
+function drawRadar(){
+  const R = 230, C = 260, n = RADAR.length;
+  const names = ['VIRTUALISATION','RÉSEAUX','SÉCURITÉ','PROGRAMMATION'];
+  const pt = (k, r) => { const a = -Math.PI/2 + k*2*Math.PI/n; return [C + r*Math.cos(a), C + r*Math.sin(a)]; };
+  const poly = f => [...Array(n)].map((_,k)=>pt(k, R*f).join(',')).join(' ');
+  const vals = RADAR.map(v => v/100);
+  let s = [.25,.5,.75,1].map(f=>`<polygon points="${poly(f)}" fill="none" stroke="#555" stroke-width="2"/>`).join('');
+  s += [...Array(n)].map((_,k)=>{ const [x,y]=pt(k,R); return `<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="#555" stroke-width="2"/>`; }).join('');
+  s += `<polygon class="shape" points="${vals.map((v,k)=>pt(k,R*v).join(',')).join(' ')}" fill="rgba(230,0,18,.6)" stroke="#f4f1ec" stroke-width="5" stroke-linejoin="round"/>`;
+  s += vals.map((v,k)=>{ const [x,y]=pt(k,R*v); return `<circle cx="${x}" cy="${y}" r="7" fill="#f4f1ec" stroke="#0b0b0b" stroke-width="3"/>`; }).join('');
+  s += names.map((t,k)=>{ const [x,y]=pt(k,R+48); return `<text class="ax" x="${x}" y="${y+8}" text-anchor="middle">${t}</text>`; }).join('');
+  $('#radar').innerHTML = s;
+}
 function selectSkill(ci, ii, silent){
   const c = SKILLS[ci], it = c.items[ii];
+  drawRadar();
   $$('.tile').forEach(t=>t.classList.toggle('sel', +t.dataset.c===ci && +t.dataset.k===ii));
   if (!silent) sfx('confirm');
   $('#skill-detail').innerHTML = `
@@ -455,6 +478,15 @@ renderStep();
 function art(kind){
   const M = 'font-family="Courier New,monospace"';
   const head = `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#0b0b0b"/>`;
+  if (kind==='todo'){
+    return head + `<g opacity=".18">${Array.from({length:24},(_,i)=>`<line x1="${i*30-150}" y1="0" x2="${i*30+150}" y2="300" stroke="#fff" stroke-width="6"/>`).join('')}</g>
+      <rect x="110" y="40" width="180" height="200" fill="#0b0b0b" stroke="#f4f1ec" stroke-width="4" stroke-dasharray="14 10"/>
+      <rect x="165" y="28" width="70" height="26" fill="#f4f1ec"/>
+      ${[0,1,2].map(i=>`<rect x="135" y="${92+i*44}" width="22" height="22" fill="none" stroke="#f4f1ec" stroke-width="3"/><rect x="170" y="${98+i*44}" width="${[90,70,80][i]}" height="10" fill="#555"/>`).join('')}
+      <g transform="rotate(-12 200 150)"><rect x="70" y="128" width="260" height="50" fill="#e60012" stroke="#000" stroke-width="4"/>
+      <text x="200" y="164" fill="#fff" font-size="30" text-anchor="middle" font-family="Anton,Impact,sans-serif" letter-spacing="2">À RÉALISER</text></g>
+      <text x="200" y="278" fill="#f4f1ec" font-size="15" text-anchor="middle" font-weight="900" ${M}>PRÉVU · ANNÉE 2026-2027</text></svg>`;
+  }
   if (kind==='vm'){
     const vms = [['Kali Linux','#2f6fd6'],['Ubuntu','#e95420'],['Windows 11','#1f8fff']];
     return head + `<rect x="0" y="0" width="400" height="34" fill="#e60012"/><text x="14" y="23" fill="#fff" font-size="16" font-weight="900" ${M}>VirtualBox — Gestionnaire</text>`
@@ -494,37 +526,53 @@ function art(kind){
     <rect x="120" y="200" width="160" height="34" fill="#e60012" transform="rotate(-4 200 217)"/><text x="200" y="224" fill="#fff" font-size="18" text-anchor="middle" font-weight="900" transform="rotate(-4 200 217)" ${M}>BIENTÔT</text></svg>`;
 }
 
-let proj = 0;
-$('#thumbs').innerHTML = PROJECTS.map((p,i)=>`<button class="thumb" data-p="${i}" aria-label="Projet : ${p.title}"><div class="mini">${art(p.art)}</div><span>${p.title}</span></button>`).join('');
-$$('.thumb').forEach(b=> b.addEventListener('click', ()=> setProj(+b.dataset.p)));
+let proj = 0, off = 0;
+const perPage = ()=> window.innerWidth < 600 ? 2 : window.innerWidth < 900 ? 3 : 4;
+function drawStrip(){
+  const n = perPage();
+  off = Math.max(0, Math.min(off, Math.floor((PROJECTS.length-1)/n)*n));
+  const vis = PROJECTS.slice(off, off + n);
+  $('#strip').innerHTML = vis.map((p,k)=>{ const i = off + k; return `
+    <button class="pnl${i===proj?' on':''}${p.todo?' todo':''}" data-p="${i}" aria-pressed="${i===proj}" aria-label="Projet ${i+1} : ${p.title}">
+      <span class="num">${String(i+1).padStart(2,'0')}</span>
+      <div class="sv">${art(p.art).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}</div>
+      <div class="cap"><small>${p.type.toUpperCase()}</small><b>${p.cap || p.title}</b></div>
+    </button>`; }).join('');
+  $$('.pnl').forEach(b=> b.addEventListener('click', ()=> setProj(+b.dataset.p)));
+  $('#c-prev').hidden = off === 0;
+  $('#c-next').hidden = off + n >= PROJECTS.length;
+  $('#c-count').innerHTML = `PAGE <b>${off/n+1}</b> / ${Math.ceil(PROJECTS.length/n)}`;
+  $('#c-next small').textContent = PROJECTS[off+n] && PROJECTS[off+n].todo ? 'À VENIR' : 'SUITE';
+}
+function placeTail(){
+  const on = $('.pnl.on'), b = $('#proj-info');
+  if (!on) return;
+  const r = on.getBoundingClientRect(), rb = b.getBoundingClientRect();
+  const x = (r.left + r.width/2) - rb.left - 20;
+  b.style.setProperty('--tail', Math.max(30, Math.min(rb.width - 70, x)) + 'px');
+}
 function setProj(i, silent){
   proj = (i + PROJECTS.length) % PROJECTS.length;
-  const p = PROJECTS[proj];
-  $$('.thumb').forEach((t,k)=>{ t.classList.toggle('sel', k===proj); t.setAttribute('aria-pressed', k===proj); });
-  const st = $('#static');
-  if (!silent){ st.classList.remove('on'); void st.offsetWidth; st.classList.add('on'); sfx('tv'); }
-  $('#knob').style.transform = `rotate(${proj*45}deg)`;
-  setTimeout(()=>{
-    $('#tv-art').innerHTML = art(p.art);
-    $('#tv-art').setAttribute('aria-label', 'Illustration : ' + p.title);
-    $('#tv-ch').textContent = 'CH ' + String(proj+1).padStart(2,'0');
-    const info = $('#proj-info');
-    info.innerHTML = `
-      <div class="status"><span class="mini-tag">${p.type}</span><span class="mini-tag w">${p.status}</span></div>
-      <h3>${p.title}</h3>
-      <p>${p.desc}</p>
-      <div class="tech">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div>
-      <div class="tv-nav">
-        <button class="btn" id="pv" aria-label="Projet précédent">◄</button>
-        <button class="btn" id="nx" aria-label="Projet suivant">►</button>
-        ${p.link ? `<a class="btn red" href="${p.link}" target="_blank" rel="noopener">${p.linkLbl}</a>` : ''}
-      </div>`;
-    $('#pv').addEventListener('click', ()=>setProj(proj-1));
-    $('#nx').addEventListener('click', ()=>setProj(proj+1));
-    info.classList.remove('anim-pop'); void info.offsetWidth; info.classList.add('anim-pop');
-  }, silent ? 0 : 120);
+  const p = PROJECTS[proj], n = perPage();
+  const moved = proj < off || proj >= off + n;
+  if (moved) off = Math.floor(proj / n) * n;
+  if (moved || !$('.pnl')) drawStrip();
+  else $$('.pnl').forEach(b=>{ const on = +b.dataset.p === proj; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  if (!silent) sfx('confirm');
+  const info = $('#proj-info');
+  info.innerHTML = `
+    <div class="status"><span class="mini-tag">${p.type}</span><span class="mini-tag w">${p.status}</span></div>
+    <h3>${p.title}</h3>
+    <p>${p.desc}</p>
+    <div class="tech">${p.tech.map(t=>`<span>${t}</span>`).join('')}
+      ${p.link ? `<a class="btn red" href="${p.link}" target="_blank" rel="noopener">${p.linkLbl}</a>` : ''}</div>`;
+  info.classList.remove('anim-pop'); void info.offsetWidth; info.classList.add('anim-pop');
+  setTimeout(placeTail, 470); placeTail();
 }
-setProj(0, true);
+$('#c-next').addEventListener('click', ()=>{ off += perPage(); drawStrip(); setProj(off); });
+$('#c-prev').addEventListener('click', ()=>{ off -= perPage(); drawStrip(); setProj(off); });
+window.addEventListener('resize', ()=>{ off = Math.floor(proj / perPage()) * perPage(); drawStrip(); setProj(proj, true); });
+drawStrip(); setProj(0, true);
 
 /* ---- e-mail et téléphone : sur ordinateur, on copie au lieu d'ouvrir une appli ---- */
 let toastTimer = null;
