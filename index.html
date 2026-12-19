@@ -685,6 +685,21 @@ a.cl:hover small{color:#fff}
 .redact{display:inline-block;width:var(--w,8em);height:1em;vertical-align:-.12em;background:var(--white);transform:skewX(-10deg) rotate(-1deg);box-shadow:3px 3px 0 var(--red)}
 .mini-tag .redact{height:.9em;box-shadow:none}
 .ext.lock{font-size:.4em;margin-left:6px}
+
+/* --- onglets Réalisations --- */
+.r-tabs{display:flex;gap:10px;margin:14px 0 0 6px;flex-wrap:wrap}
+.r-tab{background:#0b0b0b;color:#f4f1ec;border:3px solid #f4f1ec;padding:8px 22px 6px;transform:skewX(-14deg) rotate(-1deg);cursor:pointer;text-align:left;transition:transform .15s var(--ease-pop),background .15s}
+.r-tab > *{display:block;transform:skewX(14deg)}
+.r-tab b{font:400 1.35rem 'Anton',sans-serif;letter-spacing:.03em;line-height:1}
+.r-tab small{font:900 .58rem 'Inter',sans-serif;letter-spacing:.14em;opacity:.7}
+.r-tab:hover,.r-tab:focus-visible{transform:skewX(-14deg) rotate(-1deg) translateY(-3px);outline:none}
+.r-tab.on{background:#f4f1ec;color:#0b0b0b;border-color:#0b0b0b;box-shadow:6px 6px 0 var(--red)}
+.r-tab.on small{color:var(--red);opacity:1}
+@media (max-width:600px){
+  .r-tab{padding:6px 12px 4px}.r-tab b{font-size:1rem}
+  .strip{height:270px}.pnl .cap b{font-size:1.25rem}
+  .bubble{margin-top:40px}.bubble h3{font-size:1.35rem}.bubble p{font-size:.9rem}
+}
 </style>
 </head>
 <body data-screen="splash">
@@ -769,7 +784,7 @@ a.cl:hover small{color:#fff}
         <li class="enter" style="--i:2"><a class="mi" href="#profil" data-go="profil" data-desc="Qui je suis, mes langues, mes qualités et le stage que je recherche."><span class="num">01</span><span class="lbl">PROFIL</span></a></li>
         <li class="enter" style="--i:3"><a class="mi" href="#competences" data-go="competences" data-desc="Virtualisation, systèmes, réseaux, sécurité et programmation."><span class="num">02</span><span class="lbl">COMPÉTENCES</span></a></li>
         <li class="enter" style="--i:4"><a class="mi" href="#parcours" data-go="parcours" data-desc="Montez à bord : formation et expériences, station par station."><span class="num">03</span><span class="lbl">PARCOURS</span></a></li>
-        <li class="enter" style="--i:5"><a class="mi" href="#projets" data-go="projets" data-desc="Mes projets réalisés en TP : machines virtuelles, réseau d'entreprise, scripts C#…"><span class="num">04</span><span class="lbl">PROJETS</span></a></li>
+        <li class="enter" style="--i:5"><a class="mi" href="#projets" data-go="projets" data-desc="Mes réalisations : en formation (TP) et en entreprise (stages)."><span class="num">04</span><span class="lbl">RÉALISATIONS</span></a></li>
         <li class="enter" style="--i:6"><a class="mi" href="#contact" data-go="contact" data-desc="Une offre de stage ? Une question ? Envoyez-moi un message."><span class="num">05</span><span class="lbl">CONTACT</span></a></li>
         <li class="enter" style="--i:7"><a class="mi cv-lock" href="#menu" data-desc="CV verrouillé : disponible sur demande via le formulaire de contact."><span class="num">06</span><span class="lbl">MON CV</span><span class="ext lock">🔒</span></a></li>
       </ul>
@@ -860,7 +875,11 @@ a.cl:hover small{color:#fff}
 
 <!-- ================= PROJETS ================= -->
 <section class="screen" id="projets" aria-label="Projets">
-  <div class="sec-head enter" style="--i:0"><h2 class="tag-title">Projets</h2><span class="mini-tag w">Réalisés en TP</span></div>
+  <div class="sec-head enter" style="--i:0"><h2 class="tag-title">Réalisations</h2><span class="mini-tag w">Pour l'épreuve E5</span></div>
+  <div class="r-tabs enter" style="--i:1" role="tablist">
+    <button class="r-tab on" data-tab="formation" role="tab" aria-selected="true"><b>EN FORMATION</b><small>TP · CNED</small></button>
+    <button class="r-tab" data-tab="entreprise" role="tab" aria-selected="false"><b>EN ENTREPRISE</b><small>STAGES</small></button>
+  </div>
   <div class="comic enter" style="--i:1">
     <button class="c-arrow prev" id="c-prev" aria-label="Projets précédents">◄</button>
     <div class="strip" id="strip" aria-label="Choisir un projet"></div>
@@ -942,7 +961,7 @@ const STEPS = [
 ];
 const CURRENT_STEP = 4;
 
-const PROJECTS = [
+const ALL_PROJECTS = [
   {art:"vm", type:"Projet TP · Systèmes", status:"Réalisé", title:"Machines virtuelles",
    desc:"Mise en place de machines virtuelles sous VirtualBox (Kali Linux, Ubuntu, Windows 11) pour les TP systèmes et réseaux.",
    tech:["VirtualBox","Kali Linux","Ubuntu","Windows 11"]},
@@ -962,7 +981,9 @@ const PROJECTS = [
   ...Array.from({length:7}, ()=>({art:"todo", todo:true, type:"Prévu · 2026-2027", status:"À réaliser",
    title:"Projet à venir", cap:"???",
    desc:"Projet prévu au programme de l'année scolaire 2026-2027, pas encore réalisé. Les détails seront ajoutés dès qu'il sera terminé.",
-   tech:[]}))
+   tech:[]})),
+  {art:"todo", todo:true, where:"entreprise", type:"Prévu · 2027-2028", status:"À réaliser", title:"Stage de 2e année", cap:"???",
+   desc:"Projet professionnel qui sera réalisé pendant mon stage de deuxième année. Les détails seront ajoutés une fois le stage terminé.", tech:[]}
 ];
 
 const LANGS = [
@@ -1428,8 +1449,12 @@ function art(kind){
     <rect x="120" y="200" width="160" height="34" fill="#e60012" transform="rotate(-4 200 217)"/><text x="200" y="224" fill="#fff" font-size="18" text-anchor="middle" font-weight="900" transform="rotate(-4 200 217)" ${M}>BIENTÔT</text></svg>`;
 }
 
+let tab = 'formation';
+let PROJECTS = [];
+const whereOf = p => p.where || (p.art==='stage' ? 'entreprise' : 'formation');
 let proj = 0, off = 0;
-const perPage = ()=> window.innerWidth < 600 ? 2 : window.innerWidth < 900 ? 3 : 4;
+function setTab(t){ tab = t; PROJECTS = ALL_PROJECTS.filter(p=> whereOf(p)===t); off = 0; proj = 0; drawStrip(); setProj(0, true); }
+const perPage = ()=> window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 3 : 4;
 function drawStrip(){
   const n = perPage();
   off = Math.max(0, Math.min(off, Math.floor((PROJECTS.length-1)/n)*n));
@@ -1443,7 +1468,7 @@ function drawStrip(){
   $$('.pnl').forEach(b=> b.addEventListener('click', ()=> setProj(+b.dataset.p)));
   $('#c-prev').hidden = off === 0;
   $('#c-next').hidden = off + n >= PROJECTS.length;
-  $('#c-count').innerHTML = `PAGE <b>${off/n+1}</b> / ${Math.ceil(PROJECTS.length/n)}`;
+  $('#c-count').innerHTML = n===1 ? `RÉALISATION <b>${off+1}</b> / ${PROJECTS.length}` : `PAGE <b>${off/n+1}</b> / ${Math.ceil(PROJECTS.length/n)}`;
   $('#c-next small').textContent = PROJECTS[off+n] && PROJECTS[off+n].todo ? 'À VENIR' : 'SUITE';
 }
 function placeTail(){
@@ -1474,7 +1499,7 @@ function setProj(i, silent){
 $('#c-next').addEventListener('click', ()=>{ off += perPage(); drawStrip(); setProj(off); });
 $('#c-prev').addEventListener('click', ()=>{ off -= perPage(); drawStrip(); setProj(off); });
 window.addEventListener('resize', ()=>{ off = Math.floor(proj / perPage()) * perPage(); drawStrip(); setProj(proj, true); });
-drawStrip(); setProj(0, true);
+setTab('formation');
 
 
 /* ---- CV verrouillé ---- */
@@ -1483,6 +1508,12 @@ $$('.cv-lock').forEach(a=> a.addEventListener('click', e=>{
   toast('🔒 CV disponible sur demande');
   sfx('confirm');
 }, true));
+/* ---- onglets Réalisations ---- */
+$$('.r-tab').forEach(b=> b.addEventListener('click', ()=>{
+  if (b.classList.contains('on')) return;
+  $$('.r-tab').forEach(x=>{ x.classList.toggle('on', x===b); x.setAttribute('aria-selected', x===b); });
+  setTab(b.dataset.tab); sfx('confirm');
+}));
 /* ---- e-mail et téléphone : sur ordinateur, on copie au lieu d'ouvrir une appli ---- */
 let toastTimer = null;
 function toast(msg){
