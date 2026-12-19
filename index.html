@@ -734,6 +734,16 @@ body[data-screen="veille"] .bg-red{clip-path:polygon(0 0,100% 0,100% 22%,0 44%)}
   .v-steps{grid-template-columns:repeat(2,1fr)}
   .v-clips{padding-bottom:120px}
 }
+
+.v-axes{display:flex;flex-direction:column;gap:4px;margin:14px 0 12px}
+.v-axes span{font:400 clamp(1.8rem,3.6vw,3rem) 'Anton',sans-serif;line-height:1;letter-spacing:.02em;transform:skewX(-8deg)}
+.v-axes span:nth-child(2){color:var(--red);margin-left:1.2em}
+.v-axes span:nth-child(3){margin-left:.5em}
+.v-tool{border-style:solid;font-size:1.05rem;min-width:0}
+.v-form{margin-top:12px;font-size:.8rem;color:#bbb}
+.clip h4{font-size:1.6rem;letter-spacing:.01em}
+.clip-top span:last-child{color:var(--red)}
+.clip-foot b{background:#0b0b0b}
 </style>
 </head>
 <body data-screen="splash">
@@ -929,16 +939,16 @@ body[data-screen="veille"] .bg-red{clip-path:polygon(0 0,100% 0,100% 22%,0 44%)}
   <div class="sec-head enter" style="--i:0"><h2 class="tag-title">Veille</h2><span class="mini-tag w">Technologique</span></div>
   <div class="veille-layout">
     <div class="v-subject enter" style="--i:1">
-      <span class="mini-tag">Mon sujet de veille</span>
-      <div class="v-big">???</div>
-      <span class="v-stamp">SUJET EN COURS DE CHOIX</span>
-      <p>Pourquoi ce sujet, ce qu'il change pour un technicien systèmes et réseaux, et ce que j'ai appris en le suivant.</p>
+      <span class="mini-tag">Veille technologique · BTS SIO SISR</span>
+      <div class="v-axes"><span>AUTOMATISATION</span><span>IA</span><span>CYBERSÉCURITÉ</span></div>
+      <span class="v-stamp">VEILLE EN COURS · 2026-2027</span>
+      <p>Je suis comment le métier d'administrateur systèmes et réseaux évolue : l'automatisation des infrastructures, l'arrivée de l'IA dans la gestion des réseaux et les nouvelles menaces en cybersécurité.</p>
     </div>
     <div class="v-side">
       <div class="v-block enter" style="--i:2">
         <h3 class="v-h">MA MÉTHODE</h3>
         <ol class="v-steps">
-          <li><b>01</b><span>COLLECTER</span><small>Je suis des sources fiables chaque semaine</small></li>
+          <li><b>01</b><span>COLLECTER</span><small>Je range les articles dans Pearltrees, par thème</small></li>
           <li><b>02</b><span>TRIER</span><small>Je garde ce qui concerne mon sujet</small></li>
           <li><b>03</b><span>ANALYSER</span><small>Je résume et je vérifie les infos</small></li>
           <li><b>04</b><span>PARTAGER</span><small>Je publie mes synthèses ici</small></li>
@@ -946,29 +956,30 @@ body[data-screen="veille"] .bg-red{clip-path:polygon(0 0,100% 0,100% 22%,0 44%)}
       </div>
       <div class="v-block enter" style="--i:3">
         <h3 class="v-h">MES OUTILS</h3>
-        <div class="v-tools"><span class="v-tool">???</span><span class="v-tool">???</span><span class="v-tool">???</span><span class="v-tool">???</span></div>
+        <div class="v-tools"><span class="v-tool">PEARLTREES</span><span class="v-tool">RED HAT</span><span class="v-tool">WAVESTONE</span><span class="v-tool">ANSSI</span></div>
+        <p class="v-form">Formations suivies : OpenClassrooms · Microsoft Learn · SecNumacadémie (ANSSI)</p>
       </div>
     </div>
   </div>
-  <h3 class="v-h v-news enter" style="--i:5">DERNIERS ARTICLES</h3>
+  <h3 class="v-h v-news enter" style="--i:5">ARTICLES MARQUANTS</h3>
   <div class="v-clips">
       <article class="clip enter" style="--i:6;--r:-3deg">
-        <div class="clip-top"><span>ARTICLE 01</span><span>??/??/2027</span></div>
-        <h4>???</h4>
-        <p>Article à venir. Il présentera une actualité de mon sujet de veille et ce que j'en retiens.</p>
-        <div class="clip-foot"><span class="mini-tag">Source : ???</span><b>À VENIR</b></div>
+        <div class="clip-top"><span>ARTICLE 01</span><span>AUTOMATISATION</span></div>
+        <h4>Infrastructure as Code</h4>
+        <p>Décrire et gérer les serveurs, les réseaux et les règles de sécurité avec du code versionné plutôt qu'à la main. Les deux outils de référence : Terraform et Ansible.</p>
+        <div class="clip-foot"><span class="mini-tag">Source : Smile</span><b>LU ✓</b></div>
       </article>
       <article class="clip enter" style="--i:7;--r:2deg">
-        <div class="clip-top"><span>ARTICLE 02</span><span>??/??/2027</span></div>
-        <h4>???</h4>
-        <p>Article à venir. Il présentera une actualité de mon sujet de veille et ce que j'en retiens.</p>
-        <div class="clip-foot"><span class="mini-tag">Source : ???</span><b>À VENIR</b></div>
+        <div class="clip-top"><span>ARTICLE 02</span><span>IA</span></div>
+        <h4>Comprendre l'AIOps</h4>
+        <p>L'IA appliquée aux opérations informatiques : elle analyse automatiquement les journaux (logs) pour repérer et prévenir les pannes avant qu'elles touchent les utilisateurs.</p>
+        <div class="clip-foot"><span class="mini-tag">Source : Red Hat</span><b>LU ✓</b></div>
       </article>
       <article class="clip enter" style="--i:8;--r:-1.5deg">
-        <div class="clip-top"><span>ARTICLE 03</span><span>??/??/2027</span></div>
-        <h4>???</h4>
-        <p>Article à venir. Il présentera une actualité de mon sujet de veille et ce que j'en retiens.</p>
-        <div class="clip-foot"><span class="mini-tag">Source : ???</span><b>À VENIR</b></div>
+        <div class="clip-top"><span>ARTICLE 03</span><span>CYBERSÉCURITÉ</span></div>
+        <h4>Cyber Benchmark 2026</h4>
+        <p>L'identité numérique devient le nouveau périmètre de sécurité : avec le cloud, il faut repenser les réseaux autour du Zero Trust, sous la pression de NIS 2, DORA et du CRA.</p>
+        <div class="clip-foot"><span class="mini-tag">Source : Wavestone</span><b>LU ✓</b></div>
       </article>
   </div>
 </section>
