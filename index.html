@@ -700,6 +700,40 @@ a.cl:hover small{color:#fff}
   .strip{height:270px}.pnl .cap b{font-size:1.25rem}
   .bubble{margin-top:40px}.bubble h3{font-size:1.35rem}.bubble p{font-size:.9rem}
 }
+
+/* --- page Veille --- */
+body[data-screen="veille"] .bg-red{clip-path:polygon(0 0,100% 0,100% 22%,0 44%)}
+.menu-list li:nth-child(7){margin-left:16px}
+.veille-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:3vw;align-items:start}
+.v-subject{position:relative;background:#f4f1ec;color:#0b0b0b;border:5px solid #0b0b0b;padding:22px 26px 24px;transform:rotate(-2deg);box-shadow:12px 12px 0 var(--red)}
+.v-big{font-family:'Anton',sans-serif;font-size:clamp(4rem,9vw,7.5rem);line-height:.95;margin:10px 0 4px;letter-spacing:.06em}
+.v-stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font:900 .8rem 'Inter',sans-serif;letter-spacing:.12em;padding:4px 10px;transform:rotate(-4deg);margin-bottom:12px}
+.v-subject p{color:#333;font-size:.95rem;max-width:44ch}
+.v-side{display:flex;flex-direction:column;gap:18px}
+.v-block{background:rgba(11,11,11,.92);border:2px solid #2a2a2a;padding:16px 20px}
+.v-h{display:inline-block;font:400 1.5rem 'Anton',sans-serif;background:#f4f1ec;color:#0b0b0b;padding:2px 14px;transform:skewX(-12deg) rotate(-1deg);margin-bottom:12px;letter-spacing:.03em}
+.v-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.v-steps li{background:#161616;border-left:4px solid var(--red);padding:8px 10px;transform:skewX(-6deg)}
+.v-steps li > *{display:block;transform:skewX(6deg)}
+.v-steps b{font:400 1.4rem 'Anton',sans-serif;color:var(--red);line-height:1}
+.v-steps span{font:400 1.05rem 'Anton',sans-serif;letter-spacing:.03em}
+.v-steps small{font-size:.72rem;color:#aaa;line-height:1.3}
+.v-tools{display:flex;flex-wrap:wrap;gap:10px}
+.v-tool{min-width:110px;text-align:center;border:3px dashed #f4f1ec;color:#f4f1ec;font:400 1.3rem 'Anton',sans-serif;padding:8px 14px;transform:skewX(-10deg);letter-spacing:.1em}
+.v-news{margin-top:34px}
+.v-clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-bottom:20px}
+.clip{background:#f4f1ec;color:#0b0b0b;border:4px solid #0b0b0b;padding:14px 16px;transform:rotate(var(--r));box-shadow:8px 8px 0 #000,8px 8px 0 2px var(--red);transition:transform .2s var(--ease-pop)}
+.clip:hover{transform:rotate(0) translateY(-6px)}
+.clip-top{display:flex;justify-content:space-between;font:900 .7rem 'Inter',sans-serif;letter-spacing:.1em;border-bottom:3px double #0b0b0b;padding-bottom:6px;margin-bottom:8px}
+.clip h4{font:400 2.2rem 'Anton',sans-serif;line-height:1;letter-spacing:.08em}
+.clip p{font-size:.85rem;color:#333;margin:6px 0 10px}
+.clip-foot{display:flex;justify-content:space-between;align-items:center}
+.clip-foot b{background:var(--red);color:#fff;font:400 .95rem 'Anton',sans-serif;padding:2px 10px;transform:rotate(-4deg)}
+@media (max-width:900px){
+  .veille-layout,.v-clips{grid-template-columns:1fr}
+  .v-steps{grid-template-columns:repeat(2,1fr)}
+  .v-clips{padding-bottom:120px}
+}
 </style>
 </head>
 <body data-screen="splash">
@@ -785,8 +819,9 @@ a.cl:hover small{color:#fff}
         <li class="enter" style="--i:3"><a class="mi" href="#competences" data-go="competences" data-desc="Virtualisation, systèmes, réseaux, sécurité et programmation."><span class="num">02</span><span class="lbl">COMPÉTENCES</span></a></li>
         <li class="enter" style="--i:4"><a class="mi" href="#parcours" data-go="parcours" data-desc="Montez à bord : formation et expériences, station par station."><span class="num">03</span><span class="lbl">PARCOURS</span></a></li>
         <li class="enter" style="--i:5"><a class="mi" href="#projets" data-go="projets" data-desc="Mes réalisations : en formation (TP) et en entreprise (stages)."><span class="num">04</span><span class="lbl">RÉALISATIONS</span></a></li>
-        <li class="enter" style="--i:6"><a class="mi" href="#contact" data-go="contact" data-desc="Une offre de stage ? Une question ? Envoyez-moi un message."><span class="num">05</span><span class="lbl">CONTACT</span></a></li>
-        <li class="enter" style="--i:7"><a class="mi cv-lock" href="#menu" data-desc="CV verrouillé : disponible sur demande via le formulaire de contact."><span class="num">06</span><span class="lbl">MON CV</span><span class="ext lock">🔒</span></a></li>
+        <li class="enter" style="--i:6"><a class="mi" href="#veille" data-go="veille" data-desc="Ma veille technologique : le sujet que je suis, mes outils et les articles marquants."><span class="num">05</span><span class="lbl">VEILLE</span></a></li>
+        <li class="enter" style="--i:7"><a class="mi" href="#contact" data-go="contact" data-desc="Une offre de stage ? Une question ? Envoyez-moi un message."><span class="num">06</span><span class="lbl">CONTACT</span></a></li>
+        <li class="enter" style="--i:8"><a class="mi cv-lock" href="#menu" data-desc="CV verrouillé : disponible sur demande via le formulaire de contact."><span class="num">07</span><span class="lbl">MON CV</span><span class="ext lock">🔒</span></a></li>
       </ul>
       <p class="menu-desc enter" style="--i:8" id="menu-desc" aria-live="polite"></p>
       <div class="stage-badge enter" style="--i:9">★ Recherche de stage : <b>4 à 5 semaines</b> · mi-février – août 2027</div>
@@ -887,6 +922,55 @@ a.cl:hover small{color:#fff}
   </div>
   <div class="bubble enter" style="--i:2" id="proj-info" aria-live="polite"></div>
   <div class="c-count enter" style="--i:3" id="c-count"></div>
+</section>
+
+<!-- ================= VEILLE ================= -->
+<section class="screen" id="veille" aria-label="Veille technologique">
+  <div class="sec-head enter" style="--i:0"><h2 class="tag-title">Veille</h2><span class="mini-tag w">Technologique</span></div>
+  <div class="veille-layout">
+    <div class="v-subject enter" style="--i:1">
+      <span class="mini-tag">Mon sujet de veille</span>
+      <div class="v-big">???</div>
+      <span class="v-stamp">SUJET EN COURS DE CHOIX</span>
+      <p>Pourquoi ce sujet, ce qu'il change pour un technicien systèmes et réseaux, et ce que j'ai appris en le suivant.</p>
+    </div>
+    <div class="v-side">
+      <div class="v-block enter" style="--i:2">
+        <h3 class="v-h">MA MÉTHODE</h3>
+        <ol class="v-steps">
+          <li><b>01</b><span>COLLECTER</span><small>Je suis des sources fiables chaque semaine</small></li>
+          <li><b>02</b><span>TRIER</span><small>Je garde ce qui concerne mon sujet</small></li>
+          <li><b>03</b><span>ANALYSER</span><small>Je résume et je vérifie les infos</small></li>
+          <li><b>04</b><span>PARTAGER</span><small>Je publie mes synthèses ici</small></li>
+        </ol>
+      </div>
+      <div class="v-block enter" style="--i:3">
+        <h3 class="v-h">MES OUTILS</h3>
+        <div class="v-tools"><span class="v-tool">???</span><span class="v-tool">???</span><span class="v-tool">???</span><span class="v-tool">???</span></div>
+      </div>
+    </div>
+  </div>
+  <h3 class="v-h v-news enter" style="--i:5">DERNIERS ARTICLES</h3>
+  <div class="v-clips">
+      <article class="clip enter" style="--i:6;--r:-3deg">
+        <div class="clip-top"><span>ARTICLE 01</span><span>??/??/2027</span></div>
+        <h4>???</h4>
+        <p>Article à venir. Il présentera une actualité de mon sujet de veille et ce que j'en retiens.</p>
+        <div class="clip-foot"><span class="mini-tag">Source : ???</span><b>À VENIR</b></div>
+      </article>
+      <article class="clip enter" style="--i:7;--r:2deg">
+        <div class="clip-top"><span>ARTICLE 02</span><span>??/??/2027</span></div>
+        <h4>???</h4>
+        <p>Article à venir. Il présentera une actualité de mon sujet de veille et ce que j'en retiens.</p>
+        <div class="clip-foot"><span class="mini-tag">Source : ???</span><b>À VENIR</b></div>
+      </article>
+      <article class="clip enter" style="--i:8;--r:-1.5deg">
+        <div class="clip-top"><span>ARTICLE 03</span><span>??/??/2027</span></div>
+        <h4>???</h4>
+        <p>Article à venir. Il présentera une actualité de mon sujet de veille et ce que j'en retiens.</p>
+        <div class="clip-foot"><span class="mini-tag">Source : ???</span><b>À VENIR</b></div>
+      </article>
+  </div>
 </section>
 
 <!-- ================= CONTACT ================= -->
@@ -1231,7 +1315,7 @@ updateRadio();
    4. NAVIGATION
    ========================================================= */
 let current = 'splash', busy = false;
-const SCREENS = ['menu','profil','competences','parcours','projets','contact'];
+const SCREENS = ['menu','profil','competences','parcours','projets','veille','contact'];
 
 function show(id){
   $$('.screen').forEach(s=>s.classList.toggle('active', s.id===id));
