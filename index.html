@@ -811,6 +811,14 @@ a.vx-f p{font-size:.8rem;color:#bbb;margin:4px 0 8px}
 .vx-f-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
 .vx-f-tags em{font-style:normal;font-size:.68rem;font-weight:800;border:1.5px solid #555;padding:1px 7px;color:#ddd}
 a.vx-f .vx-go{position:absolute;top:12px;right:12px}
+
+/* ruban "en travaux" */
+.wip{display:inline-flex;flex-direction:column;align-items:flex-start;transform:rotate(-4deg);background:repeating-linear-gradient(-45deg,#f5c400 0 12px,#0b0b0b 12px 24px);padding:4px;box-shadow:4px 4px 0 #0b0b0b;animation:wipIn .5s var(--ease-pop) .4s both}
+.wip b,.wip small{background:#0b0b0b;color:#f5c400;padding:2px 10px}
+.wip b{font:400 1.05rem 'Anton',sans-serif;letter-spacing:.06em}
+.wip small{font:900 .55rem 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f4f1ec}
+@keyframes wipIn{from{opacity:0;transform:rotate(-14deg) scale(.6)}to{opacity:1;transform:rotate(-4deg)}}
+.ext.wip-dot{font-size:.4em;margin-left:8px}
 </style>
 </head>
 <body data-screen="splash">
@@ -896,7 +904,7 @@ a.vx-f .vx-go{position:absolute;top:12px;right:12px}
         <li class="enter" style="--i:3"><a class="mi" href="#competences" data-go="competences" data-desc="Virtualisation, systèmes, réseaux, sécurité et programmation."><span class="num">02</span><span class="lbl">COMPÉTENCES</span></a></li>
         <li class="enter" style="--i:4"><a class="mi" href="#parcours" data-go="parcours" data-desc="Montez à bord : formation et expériences, station par station."><span class="num">03</span><span class="lbl">PARCOURS</span></a></li>
         <li class="enter" style="--i:5"><a class="mi" href="#projets" data-go="projets" data-desc="Mes réalisations : en formation (TP) et en entreprise (stages)."><span class="num">04</span><span class="lbl">RÉALISATIONS</span></a></li>
-        <li class="enter" style="--i:6"><a class="mi" href="#veille" data-go="veille" data-desc="Ma veille technologique : le sujet que je suis, mes outils et les articles marquants."><span class="num">05</span><span class="lbl">VEILLE</span></a></li>
+        <li class="enter" style="--i:6"><a class="mi" href="#veille" data-go="veille" data-desc="Ma veille technologique : le sujet que je suis, mes outils et les articles marquants."><span class="num">05</span><span class="lbl">VEILLE</span><span class="ext wip-dot" title="En travaux">🚧</span></a></li>
         <li class="enter" style="--i:7"><a class="mi" href="#contact" data-go="contact" data-desc="Une offre de stage ? Une question ? Envoyez-moi un message."><span class="num">06</span><span class="lbl">CONTACT</span></a></li>
         <li class="enter" style="--i:8"><a class="mi cv-lock" href="#menu" data-desc="CV verrouillé : disponible sur demande via le formulaire de contact."><span class="num">07</span><span class="lbl">MON CV</span><span class="ext lock">🔒</span></a></li>
       </ul>
@@ -1003,7 +1011,7 @@ a.vx-f .vx-go{position:absolute;top:12px;right:12px}
 
 <!-- ================= VEILLE ================= -->
 <section class="screen" id="veille" aria-label="Veille technologique">
-  <div class="sec-head enter" style="--i:0"><h2 class="tag-title">Veille</h2><span class="mini-tag w">3 sujets · suivis toute l'année</span></div>
+  <div class="sec-head enter" style="--i:0"><h2 class="tag-title">Veille</h2><span class="mini-tag w">3 sujets · suivis toute l'année</span><span class="wip" title="Page en cours de construction : je l'alimente chaque semaine"><b>🚧 EN TRAVAUX</b><small>mise à jour chaque semaine</small></span></div>
   <div class="vx-tabs enter" style="--i:1" role="tablist" id="vx-tabs"></div>
   <div class="vx-main">
     <div class="vx-dossier enter" style="--i:2" id="vx-dossier" aria-live="polite"></div>
