@@ -744,6 +744,51 @@ body[data-screen="veille"] .bg-red{clip-path:polygon(0 0,100% 0,100% 22%,0 44%)}
 .clip h4{font-size:1.6rem;letter-spacing:.01em}
 .clip-top span:last-child{color:var(--red)}
 .clip-foot b{background:#0b0b0b}
+
+/* --- Veille v2 : dossiers --- */
+.vx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:-10px 0 22px}
+.vx-tab{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;background:#0b0b0b;color:#f4f1ec;border:3px solid #f4f1ec;padding:10px 18px 10px 14px;transform:skewX(-10deg);cursor:pointer;transition:transform .15s var(--ease-pop),background .15s}
+.vx-tab > *{transform:skewX(10deg)}
+.vx-tab .n{position:absolute;top:-14px;right:12px;background:var(--red);color:#fff;font:400 1rem 'Anton',sans-serif;padding:0 8px}
+.vx-tab .ic{grid-row:1/3;font-size:1.8rem}
+.vx-tab b{font:400 1.25rem 'Anton',sans-serif;letter-spacing:.02em;line-height:1.05}
+.vx-tab small{font:900 .62rem 'Inter',sans-serif;letter-spacing:.14em;color:#aaa;text-transform:uppercase}
+.vx-tab:hover,.vx-tab:focus-visible{transform:skewX(-10deg) translateY(-4px);outline:none}
+.vx-tab.on{background:#f4f1ec;color:#0b0b0b;border-color:#0b0b0b;box-shadow:8px 8px 0 var(--red);transform:skewX(-10deg) scale(1.04)}
+.vx-tab.on small{color:var(--red)}
+.vx-tab.on .n{background:#0b0b0b}
+.vx-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2.5vw;align-items:start}
+.vx-dossier{background:#f4f1ec;color:#0b0b0b;border:5px solid #0b0b0b;padding:20px 24px 22px;box-shadow:12px 12px 0 var(--red);transform:rotate(-.8deg)}
+.vx-top{display:flex;gap:8px}
+.vx-title{font:400 clamp(1.8rem,3.4vw,2.8rem) 'Anton',sans-serif;line-height:1;margin:10px 0 8px;letter-spacing:.01em}
+.vx-why{font-size:.92rem;color:#333;max-width:70ch;border-left:5px solid var(--red);padding-left:12px;margin-bottom:14px}
+.vx-why b{font:900 .68rem 'Inter',sans-serif;letter-spacing:.12em;color:var(--red);display:block}
+.vx-arts{display:flex;flex-direction:column;gap:8px}
+.vx-art{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #0b0b0b;padding:8px 12px;transition:transform .15s}
+.vx-art:hover{transform:translateX(6px);box-shadow:-6px 0 0 var(--red)}
+.vx-n{flex:none;width:34px;height:34px;display:grid;place-items:center;background:#0b0b0b;color:#fff;font:400 1.2rem 'Anton',sans-serif;transform:rotate(-6deg)}
+.vx-art h4{font:400 1.12rem 'Anton',sans-serif;letter-spacing:.01em;line-height:1.1}
+.vx-art p{font-size:.82rem;color:#333;margin:2px 0 3px}
+.vx-art small{font:900 .6rem 'Inter',sans-serif;letter-spacing:.12em;color:var(--red)}
+.vx-chain{background:rgba(11,11,11,.94);border:2px solid #2a2a2a;padding:16px 18px}
+.vx-chain ol{list-style:none;counter-reset:c;position:relative}
+.vx-chain li{counter-increment:c;position:relative;padding:0 0 16px 46px}
+.vx-chain li::before{content:counter(c);position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;background:var(--red);color:#fff;font:400 1.1rem 'Anton',sans-serif;transform:rotate(-8deg)}
+.vx-chain li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;border-left:3px dashed #f4f1ec}
+.vx-chain li b{display:block;font:400 1.15rem 'Anton',sans-serif;letter-spacing:.03em}
+.vx-chain li small{font-size:.78rem;color:#bbb}
+.vx-rule{font-size:.74rem;color:#f4f1ec;background:#1a1a1a;border-left:4px solid var(--red);padding:8px 10px}
+.vx-form{margin-top:30px;padding-bottom:20px}
+.vx-form-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vx-f{background:#0b0b0b;border:2px solid #f4f1ec;padding:10px 14px;transform:skewX(-8deg)}
+.vx-f > *{display:block;transform:skewX(8deg)}
+.vx-f small{font:900 .62rem 'Inter',sans-serif;letter-spacing:.14em;color:var(--red)}
+.vx-f b{font:400 1.1rem 'Anton',sans-serif;letter-spacing:.02em}
+@media (max-width:900px){
+  .vx-tabs,.vx-main,.vx-form-row{grid-template-columns:1fr}
+  .vx-tabs{gap:16px;margin-top:0}
+  .vx-form{padding-bottom:120px}
+}
 </style>
 </head>
 <body data-screen="splash">
@@ -936,51 +981,28 @@ body[data-screen="veille"] .bg-red{clip-path:polygon(0 0,100% 0,100% 22%,0 44%)}
 
 <!-- ================= VEILLE ================= -->
 <section class="screen" id="veille" aria-label="Veille technologique">
-  <div class="sec-head enter" style="--i:0"><h2 class="tag-title">Veille</h2><span class="mini-tag w">Technologique</span></div>
-  <div class="veille-layout">
-    <div class="v-subject enter" style="--i:1">
-      <span class="mini-tag">Veille technologique · BTS SIO SISR</span>
-      <div class="v-axes"><span>AUTOMATISATION</span><span>IA</span><span>CYBERSÉCURITÉ</span></div>
-      <span class="v-stamp">VEILLE EN COURS · 2026-2027</span>
-      <p>Je suis comment le métier d'administrateur systèmes et réseaux évolue : l'automatisation des infrastructures, l'arrivée de l'IA dans la gestion des réseaux et les nouvelles menaces en cybersécurité.</p>
-    </div>
-    <div class="v-side">
-      <div class="v-block enter" style="--i:2">
-        <h3 class="v-h">MA MÉTHODE</h3>
-        <ol class="v-steps">
-          <li><b>01</b><span>COLLECTER</span><small>Je range les articles dans Pearltrees, par thème</small></li>
-          <li><b>02</b><span>TRIER</span><small>Je garde ce qui concerne mon sujet</small></li>
-          <li><b>03</b><span>ANALYSER</span><small>Je résume et je vérifie les infos</small></li>
-          <li><b>04</b><span>PARTAGER</span><small>Je publie mes synthèses ici</small></li>
-        </ol>
-      </div>
-      <div class="v-block enter" style="--i:3">
-        <h3 class="v-h">MES OUTILS</h3>
-        <div class="v-tools"><span class="v-tool">PEARLTREES</span><span class="v-tool">RED HAT</span><span class="v-tool">WAVESTONE</span><span class="v-tool">ANSSI</span></div>
-        <p class="v-form">Formations suivies : OpenClassrooms · Microsoft Learn · SecNumacadémie (ANSSI)</p>
-      </div>
-    </div>
+  <div class="sec-head enter" style="--i:0"><h2 class="tag-title">Veille</h2><span class="mini-tag w">3 sujets · suivis toute l'année</span></div>
+  <div class="vx-tabs enter" style="--i:1" role="tablist" id="vx-tabs"></div>
+  <div class="vx-main">
+    <div class="vx-dossier enter" style="--i:2" id="vx-dossier" aria-live="polite"></div>
+    <aside class="vx-chain enter" style="--i:3">
+      <h3 class="v-h">MA CHAÎNE DE VEILLE</h3>
+      <ol>
+        <li><b>COLLECTER</b><small>Google Alerts · flux RSS · newsletters</small></li>
+        <li><b>MÉMORISER</b><small>Pearltrees : date, titre, résumé, lien</small></li>
+        <li><b>ENTRETENIR</b><small>J'ajoute chaque semaine · je trie chaque mois</small></li>
+        <li><b>PARTAGER</b><small>Mes synthèses sur ce portfolio</small></li>
+      </ol>
+      <p class="vx-rule">★ 3 à 6 sources fiables par sujet · je vérifie la date et je compare les sources</p>
+    </aside>
   </div>
-  <h3 class="v-h v-news enter" style="--i:5">ARTICLES MARQUANTS</h3>
-  <div class="v-clips">
-      <article class="clip enter" style="--i:6;--r:-3deg">
-        <div class="clip-top"><span>ARTICLE 01</span><span>AUTOMATISATION</span></div>
-        <h4>Infrastructure as Code</h4>
-        <p>Décrire et gérer les serveurs, les réseaux et les règles de sécurité avec du code versionné plutôt qu'à la main. Les deux outils de référence : Terraform et Ansible.</p>
-        <div class="clip-foot"><span class="mini-tag">Source : Smile</span><b>LU ✓</b></div>
-      </article>
-      <article class="clip enter" style="--i:7;--r:2deg">
-        <div class="clip-top"><span>ARTICLE 02</span><span>IA</span></div>
-        <h4>Comprendre l'AIOps</h4>
-        <p>L'IA appliquée aux opérations informatiques : elle analyse automatiquement les journaux (logs) pour repérer et prévenir les pannes avant qu'elles touchent les utilisateurs.</p>
-        <div class="clip-foot"><span class="mini-tag">Source : Red Hat</span><b>LU ✓</b></div>
-      </article>
-      <article class="clip enter" style="--i:8;--r:-1.5deg">
-        <div class="clip-top"><span>ARTICLE 03</span><span>CYBERSÉCURITÉ</span></div>
-        <h4>Cyber Benchmark 2026</h4>
-        <p>L'identité numérique devient le nouveau périmètre de sécurité : avec le cloud, il faut repenser les réseaux autour du Zero Trust, sous la pression de NIS 2, DORA et du CRA.</p>
-        <div class="clip-foot"><span class="mini-tag">Source : Wavestone</span><b>LU ✓</b></div>
-      </article>
+  <div class="vx-form enter" style="--i:5">
+    <h3 class="v-h">JE ME FORME AUSSI</h3>
+    <div class="vx-form-row">
+      <div class="vx-f"><small>OPENCLASSROOMS</small><b>Concevez votre réseau TCP/IP</b></div>
+      <div class="vx-f"><small>ANSSI</small><b>SecNumacadémie · MOOC sécurité</b></div>
+      <div class="vx-f"><small>MICROSOFT LEARN</small><b>Parcours d'autoformation</b></div>
+    </div>
   </div>
 </section>
 
@@ -1603,6 +1625,24 @@ $$('.cv-lock').forEach(a=> a.addEventListener('click', e=>{
   toast('🔒 CV disponible sur demande');
   sfx('confirm');
 }, true));
+
+/* ---- Veille : 3 dossiers ---- */
+const VEILLE = [{"k": "CYBERSÉCURITÉ", "tag": "Sujet imposé", "ic": "🔒", "why": "Un technicien systèmes et réseaux est en première ligne : il doit repérer les failles de son réseau et appliquer les nouvelles règles de sécurité.", "arts": [["Le danger des infrastructures « oubliées »", "ctrlweb.ca", "Avec plus de 60 000 failles attendues en 2026, le vrai risque vient des éléments oubliés : vieux enregistrements DNS, serveurs de test jamais mis à jour."], ["Cyber Resilience Act : une faille, 24 h pour réagir", "CNC Expertise", "Une faille activement exploitée doit être signalée vite : une alerte sous 24 h, une notification sous 72 h, puis un rapport final."], ["Cyber Benchmark 2026", "Wavestone", "Avec le cloud, l'identité numérique devient le nouveau périmètre de sécurité : les réseaux se repensent autour du Zero Trust."]]}, {"k": "INTELLIGENCE ARTIFICIELLE", "tag": "Sujet imposé", "ic": "🧠", "why": "L'IA arrive dans les outils d'administration : elle écrit des scripts, lit les journaux à notre place et prévient les pannes. Elle change ma façon de travailler.", "arts": [["Ansible Lightspeed : l'IA au service de l'automatisation", "Red Hat", "Le technicien décrit son besoin en langage naturel et l'IA génère le script de configuration, prêt à être déployé."], ["Comprendre l'AIOps", "Red Hat", "L'IA appliquée aux opérations informatiques : elle analyse les logs en masse pour repérer et prévenir les pannes."], ["Le marché de l'AIOps", "Fortune Business Insights", "Une étude de marché montre l'explosion de l'AIOps : automatiser les opérations devient la norme pour réduire les temps d'intervention."]]}, {"k": "AUTOMATISATION DES RÉSEAUX", "tag": "Mon sujet libre", "ic": "⚙️", "why": "Je l'ai choisi parce que configurer chaque machine à la main ne suffit plus : automatiser les déploiements rend une infrastructure plus rapide et plus fiable.", "arts": [["Infrastructure as Code : guide Terraform et Ansible", "Smile", "Décrire serveurs, réseaux et règles de sécurité dans du code versionné, plutôt que de tout configurer à la main."], ["Qu'est-ce que l'Infrastructure as Code ?", "Red Hat", "Les bases de l'IaC, les outils utilisés et les cas d'usage les plus courants en entreprise."], ["Expertise Cloud & SRE", "Néosoft", "Comment l'automatisation et la supervision rendent les infrastructures cloud plus fiables au quotidien."]]}];
+let vxI = 0;
+$('#vx-tabs').innerHTML = VEILLE.map((v,i)=>`<button class="vx-tab" data-v="${i}" role="tab"><span class="n">0${i+1}</span><span class="ic">${v.ic}</span><b>${v.k}</b><small>${v.tag}</small></button>`).join('');
+function setVeille(i, silent){
+  vxI = i; const v = VEILLE[i];
+  $$('.vx-tab').forEach(b=>{ const on = +b.dataset.v===i; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  const d = $('#vx-dossier');
+  d.innerHTML = `<div class="vx-top"><span class="mini-tag">DOSSIER 0${i+1}</span><span class="mini-tag w">${v.tag}</span></div>
+    <h3 class="vx-title">${v.k}</h3>
+    <p class="vx-why"><b>POURQUOI CE SUJET ?</b> ${v.why}</p>
+    <div class="vx-arts">${v.arts.map((a,k)=>`<article class="vx-art"><span class="vx-n">${k+1}</span><div><h4>${a[0]}</h4><p>${a[2]}</p><small>SOURCE : ${a[1]}</small></div></article>`).join('')}</div>`;
+  d.classList.remove('anim-pop'); void d.offsetWidth; d.classList.add('anim-pop');
+  if (!silent) sfx('confirm');
+}
+$$('.vx-tab').forEach(b=> b.addEventListener('click', ()=> setVeille(+b.dataset.v)));
+setVeille(0, true);
 /* ---- onglets Réalisations ---- */
 $$('.r-tab').forEach(b=> b.addEventListener('click', ()=>{
   if (b.classList.contains('on')) return;
