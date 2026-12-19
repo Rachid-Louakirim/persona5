@@ -795,6 +795,22 @@ a.vx-art{text-decoration:none;color:inherit;cursor:pointer}
 .vx-go{flex:none;align-self:center;background:var(--red);color:#fff;font:400 .95rem 'Anton',sans-serif;padding:3px 10px;transform:skewX(-10deg);letter-spacing:.04em}
 a.vx-art:hover .vx-go,a.vx-art:focus-visible .vx-go{background:#0b0b0b}
 a.vx-art:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* autoformation */
+.vx-form-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vx-form-head .v-h{margin-bottom:0}
+.vx-form-row{margin-top:16px}
+a.vx-f{position:relative;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#f4f1ec;background:#0b0b0b;border:3px solid #f4f1ec;padding:14px 16px 14px;transform:skewX(-4deg);transition:transform .15s var(--ease-pop),box-shadow .15s}
+a.vx-f > *{transform:skewX(4deg)}
+a.vx-f:hover,a.vx-f:focus-visible{transform:skewX(-4deg) translateY(-5px);box-shadow:8px 8px 0 var(--red);outline:none}
+.vx-f-cat{align-self:flex-start;display:flex;gap:6px;align-items:center;background:#f4f1ec;color:#0b0b0b;font:900 .62rem 'Inter',sans-serif;letter-spacing:.14em;padding:3px 8px;margin-bottom:6px}
+.vx-f-cat i{font-style:normal;font-size:.9rem}
+a.vx-f small{font:900 .66rem 'Inter',sans-serif;letter-spacing:.14em;color:var(--red);display:block}
+a.vx-f b{font:400 1.35rem 'Anton',sans-serif;letter-spacing:.02em;line-height:1.05}
+a.vx-f p{font-size:.8rem;color:#bbb;margin:4px 0 8px}
+.vx-f-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.vx-f-tags em{font-style:normal;font-size:.68rem;font-weight:800;border:1.5px solid #555;padding:1px 7px;color:#ddd}
+a.vx-f .vx-go{position:absolute;top:12px;right:12px}
 </style>
 </head>
 <body data-screen="splash">
@@ -1003,11 +1019,32 @@ a.vx-art:focus-visible{outline:3px solid var(--red);outline-offset:2px}
     </aside>
   </div>
   <div class="vx-form enter" style="--i:5">
-    <h3 class="v-h">JE ME FORME AUSSI</h3>
+    <div class="vx-form-head"><h3 class="v-h">MON AUTOFORMATION</h3><span class="mini-tag w">Formations repérées · 1 par domaine</span></div>
     <div class="vx-form-row">
-      <div class="vx-f"><small>OPENCLASSROOMS</small><b>Concevez votre réseau TCP/IP</b></div>
-      <div class="vx-f"><small>ANSSI</small><b>SecNumacadémie · MOOC sécurité</b></div>
-      <div class="vx-f"><small>MICROSOFT LEARN</small><b>Parcours d'autoformation</b></div>
+      <a class="vx-f" href="https://openclassrooms.com/fr/courses/6944606-concevez-votre-reseau-tcp-ip" target="_blank" rel="noopener">
+        <span class="vx-f-cat"><i>🌐</i>RÉSEAUX</span>
+        <small>OpenClassrooms</small>
+        <b>Concevez votre réseau TCP/IP</b>
+        <p>Créer son premier réseau sous Cisco Packet Tracer, le configurer, puis ajouter les services DHCP et DNS.</p>
+        <span class="vx-f-tags"><em>Facile</em><em>10 h</em><em>Libre accès</em></span>
+        <span class="vx-go">VOIR ↗</span>
+      </a>
+      <a class="vx-f" href="https://learn.microsoft.com/fr-fr/training/" target="_blank" rel="noopener">
+        <span class="vx-f-cat"><i>🖥️</i>ADMINISTRATION SYSTÈME</span>
+        <small>Microsoft Learn</small>
+        <b>Parcours Administrateur</b>
+        <p>Des parcours en ligne à suivre à son rythme, avec des modules interactifs pour monter en compétences sur l'administration.</p>
+        <span class="vx-f-tags"><em>À son rythme</em><em>Modules interactifs</em><em>Gratuit</em></span>
+        <span class="vx-go">VOIR ↗</span>
+      </a>
+      <a class="vx-f" href="https://cyber.gouv.fr/le-mooc-secnumacademie" target="_blank" rel="noopener">
+        <span class="vx-f-cat"><i>🛡️</i>CYBERSÉCURITÉ</span>
+        <small>ANSSI</small>
+        <b>SecNumacadémie</b>
+        <p>Le MOOC de l'ANSSI pour acquérir les bases de la sécurité des systèmes d'information : authentification, Internet, poste de travail.</p>
+        <span class="vx-f-tags"><em>MOOC officiel</em><em>4 modules</em><em>Gratuit</em></span>
+        <span class="vx-go">VOIR ↗</span>
+      </a>
     </div>
   </div>
 </section>
